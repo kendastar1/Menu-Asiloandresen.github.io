@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Menú Virtual - Las Delicias de la Niña María</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html, body {
+            height: 100%;
+            overflow: hidden;
+            background: #1a1a1a;
+            touch-action: pan-y pinch-zoom;
+        }
+        .viewport {
+            height: 100vh;
+            width: 100vw;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .viewport::-webkit-scrollbar {
+            display: none;
+        }
+        .page {
+            height: 100vh;
+            width: 100vw;
+            scroll-snap-align: start;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            flex-shrink: 0;
+        }
+        .page img {
+            max-height: 100%;
+            max-width: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            transition: transform 0.2s ease-out;
+        }
+        @media (max-width: 768px) {
+            .page img {
+                width: 100%;
+                height: auto;
+                max-height: 100vh;
+            }
+        }
+        @media (min-width: 769px) {
+            .page img {
+                max-width: 600px;
+                box-shadow: 0 0 40px rgba(0,0,0,0.3);
+                border-radius: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="viewport">
+        <div class="page"><img src="imagen1.png" alt="Menú 1"></div>
+        <div class="page"><img src="imagen2.png" alt="Menú 2"></div>
+        <div class="page"><img src="imagen3.png" alt="Menú 3"></div>
+        <div class="page"><img src="imagen4.png" alt="Menú 4"></div>
+        <div class="page"><img src="imagen5.png" alt="Menú 5"></div>
+        <div class="page"><img src="imagen6.png" alt="Menú 6"></div>
+        <div class="page"><img src="imagen7.png" alt="Menú 7"></div>
+    </div>
+</body>
+</html>
